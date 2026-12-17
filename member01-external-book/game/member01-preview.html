@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Member 01 Preview · The External Pop-Up Book</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Lora:ital,wght@0,400;0,600;1,400&family=Nunito+Sans:wght@600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles/member02.css">
+  <link rel="stylesheet" href="./styles/member01.css">
+  <link rel="stylesheet" href="./styles/member01-preview.css">
+</head>
+<body>
+  <main id="app"></main>
+
+  <!-- 02 / 04 / 05 / 06 的模块挂载层：由 07 决定何时 enterModule / moduleDone -->
+  <div id="module-layer" hidden></div>
+  <!-- 06 的校园地图占位；01 只提供 Map 按钮与背景变暗 -->
+  <div id="map-layer" hidden></div>
+
+  <!-- 事件日志：验收时检查 objectClicked / pageTurnDone / enterModule / moduleDone 链路 -->
+  <aside id="dev-log">
+    <button type="button" id="log-toggle">
+      <span>EVENT LOG · 01 ↔ 07</span><i id="log-count">0</i>
+    </button>
+    <ul id="event-log"></ul>
+  </aside>
+
+  <script type="module" src="./src/member01/preview.js"></script>
+</body>
+</html>

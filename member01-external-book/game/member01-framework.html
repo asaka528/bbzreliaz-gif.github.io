@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Member 01 · Two-Spread Shared Framework (Placeholder Demo)</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Lora:ital,wght@0,400;0,600;1,400&family=Nunito+Sans:wght@600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles/member02.css">
+  <link rel="stylesheet" href="./styles/member01.css">
+  <style>
+    html, body { margin: 0; min-height: 100%; }
+    body { background: #f6edda; font-family: var(--font-ui); }
+    #app { min-height: 100svh; }
+
+    /* 调试面板默认收起，不遮挡跨页；展开后用于核对事件与镜头 */
+    #demo-panel {
+      position: fixed;
+      top: 7.5vh;           /* 落在工具栏下方，避免遮住 Map / Backpack */
+      right: 16px;
+      z-index: 60;
+      width: min(330px, 90vw);
+      font-family: var(--font-mono);
+      color: var(--hku-deep-green);
+    }
+    #demo-toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+      padding: 8px 14px;
+      border: 1px solid #c2a578;
+      border-radius: 999px;
+      background: #fff8e9;
+      font: 700 11px var(--font-mono);
+      cursor: pointer;
+      box-shadow: 0 4px 14px #3e2c1a2b;
+    }
+    #demo-count {
+      display: grid;
+      place-items: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--hku-brick);
+      color: #fff8de;
+      font-size: 10px;
+    }
+    .demo-sheet {
+      display: none;
+      margin-top: 8px;
+      padding: 14px;
+      border: 1px solid #c2a578;
+      border-radius: 12px;
+      background: #fdf4e2f5;
+      box-shadow: 0 14px 40px #3e2c1a40;
+      max-height: 78svh;
+      overflow: auto;
+    }
+    #demo-panel.is-open .demo-sheet { display: block; }
+    .demo-sheet h2 { margin: 0 0 4px; font: 700 17px var(--font-display); color: var(--hku-deep-green); }
+    .demo-sheet p { margin: 0 0 10px; font: 400 11px/1.6 var(--font-story); color: #6b5a43; }
+    #demo-status {
+      padding: 7px 9px;
+      margin-bottom: 10px;
+      border-radius: 6px;
+      background: #e9d7ae;
+      font: 700 10px var(--font-mono);
+      color: var(--hku-brick);
+    }
+    .demo-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .demo-actions button {
+      padding: 7px 10px;
+      border: 1px solid #b99f73;
+      border-radius: 6px;
+      background: #fff8e9;
+      color: var(--hku-deep-green);
+      font: 700 10px var(--font-mono);
+      cursor: pointer;
+    }
+    .demo-actions button:hover { background: var(--hku-deep-green); color: #fff4d9; }
+    .demo-sheet details { margin-bottom: 10px; font-size: 10px; }
+    .demo-sheet summary { cursor: pointer; font-weight: 700; }
+    .demo-sheet pre {
+      overflow: auto;
+      margin: 8px 0 0;
+      padding: 10px;
+      border-radius: 6px;
+      background: #192c38;
+      color: #e5d8bb;
+      font: 10px/1.6 var(--font-mono);
+    }
+    #demo-log {
+      list-style: none;
+      margin: 0;
+      padding: 8px 10px;
+      max-height: 190px;
+      overflow: auto;
+      border-radius: 6px;
+      background: #192c38;
+    }
+    #demo-log li {
+      display: grid;
+      grid-template-columns: 108px 1fr;
+      gap: 6px;
+      padding: 4px 0;
+      border-bottom: 1px solid #f0e2c522;
+      font-size: 10px;
+      line-height: 1.5;
+      color: #e5d8bb;
+    }
+    #demo-log b { color: var(--hku-yellow); }
+    #demo-log span { word-break: break-word; }
+    @media (max-width: 870px) { #demo-panel { right: 10px; } }
+  </style>
+</head>
+<body>
+  <main id="app"></main>
+
+  <aside id="demo-panel">
+    <button type="button" id="demo-toggle" aria-expanded="false">
+      <span>⚙ FRAMEWORK DEMO · 01 ↔ 07</span><i id="demo-count">0</i>
+    </button>
+    <div class="demo-sheet">
+      <h2>Two placeholder spreads</h2>
+      <p>Cardstock placeholders only. Use these to check the shared book geometry, bidirectional fold, camera push-in/pull-back and the five interface events before swapping in final assets.</p>
+      <div id="demo-status">Closed · click Open the Book</div>
+      <div class="demo-actions">
+        <button type="button" data-act="next">requestPageTurn(1) →</button>
+        <button type="button" data-act="enter">enterModule</button>
+        <button type="button" data-act="done">moduleDone</button>
+      </div>
+      <details>
+        <summary>Minimal integration code</summary>
+        <pre>import { createPopUpBook } from './src/member01/book.js';
+
+const book = createPopUpBook(app, {
+  scenes: myPlaceholderScenes,   // optional; omit for SCENE_MANIFEST
+  state,                          // read-only snapshot from 07
+  handlers: { objectClicked, pageTurnDone, toolbarAction }
+});
+
+book.handle('enterModule', chapter);
+book.handle('moduleDone', chapter);
+book.handle('requestPageTurn', toChapter);
+
+// or DOM events: window 'member01:*' / 'member07:*'</pre>
+      </details>
+      <ul id="demo-log"></ul>
+    </div>
+  </aside>
+
+  <script type="module" src="./src/member01/framework-demo.js"></script>
+</body>
+</html>

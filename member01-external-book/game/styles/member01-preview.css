@@ -1,0 +1,246 @@
+/* ==========================================================================
+   Member 01 — Standalone Preview Shell (07 公共层模拟)
+   只负责试玩页外壳：模块层、地图占位层、事件日志。
+   书本内部与工具栏的样式全部在 member01.css，交付时可整份删掉本文件。
+   ========================================================================== */
+
+html, body { margin: 0; min-height: 100%; }
+body {
+  background: #f6edda;
+  color: var(--hku-deep-green);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+}
+#app { min-height: 100svh; }
+
+[hidden] { display: none !important; }
+
+/* ---------- 模块层：镜头推进后覆盖在书页之上 ---------- */
+#module-layer, #map-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+#module-layer { background: #234b3d26; backdrop-filter: blur(2px); }
+#map-layer { z-index: 50; background: #1128389c; backdrop-filter: blur(4px); }
+
+.module-panel01 {
+  width: min(1080px, 94vw);
+  max-height: 90svh;
+  overflow: auto;
+  padding: 22px 26px 26px;
+  border: 1px solid #c2a578;
+  border-radius: 16px;
+  background:
+    var(--paper-grain),
+    radial-gradient(ellipse at 30% 10%, #fffaf0, #f4e7c9 72%, #e6d4b0);
+  box-shadow: inset 0 0 0 7px #efe0bd, 0 26px 80px #06172166;
+  animation: panel-in01 .42s cubic-bezier(.2,.8,.3,1) both;
+}
+@keyframes panel-in01 {
+  from { opacity: 0; transform: translateY(16px) scale(.97); }
+  to   { opacity: 1; transform: none; }
+}
+.module-head01 { position: relative; padding-right: 150px; margin-bottom: 18px; }
+.module-head01 small {
+  display: block;
+  font: 700 11px var(--font-mono);
+  letter-spacing: .16em;
+  color: var(--hku-brick);
+}
+.module-head01 h2 {
+  margin: 6px 0 4px;
+  font: 700 clamp(24px, 3vw, 38px) var(--font-display);
+  color: var(--hku-deep-green);
+}
+.module-head01 p {
+  margin: 0;
+  max-width: 68ch;
+  font: 400 14px/1.6 var(--font-story);
+  color: #6b5a43;
+}
+.module-back01 {
+  position: absolute;
+  right: 0;
+  top: 2px;
+  padding: 9px 14px;
+  border: 1px solid #b99f73;
+  border-radius: 999px;
+  background: #fff8e9;
+  color: var(--hku-brick);
+  font: 700 12px var(--font-mono);
+  cursor: pointer;
+}
+.module-back01:hover { background: #f3e3bf; }
+.module-body01 { min-height: 180px; }
+
+.module-placeholder01 {
+  display: grid;
+  place-items: center;
+  gap: 14px;
+  padding: 46px 24px;
+  border: 2px dashed #c2a578;
+  border-radius: 12px;
+  background: #fff8e9a8;
+  text-align: center;
+}
+.placeholder-mark01 { font-size: 40px; color: var(--hku-gold); }
+.module-placeholder01 p {
+  margin: 0;
+  max-width: 52ch;
+  font: 400 15px/1.7 var(--font-story);
+  color: #6b5a43;
+}
+.module-finish01 {
+  padding: 11px 22px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--hku-brick);
+  color: #fff8de;
+  font: 700 13px var(--font-mono);
+  cursor: pointer;
+  box-shadow: 0 3px 0 #653623;
+}
+.module-finish01:hover { translate: 0 -2px; }
+
+/* ---------- 地图占位（06 交付，01 只做变暗与跳转检查） ---------- */
+.map-sheet01 {
+  position: relative;
+  width: min(880px, 94vw);
+  padding: 34px 34px 26px;
+  border: 1px solid #c2a578;
+  border-radius: 16px;
+  background:
+    var(--paper-grain),
+    radial-gradient(ellipse at 50% 0%, #fffaf0, #f2e5c8 78%, #e6d4b0);
+  box-shadow: inset 0 0 0 8px #efe0bd, 0 26px 80px #06172180;
+  text-align: center;
+  animation: panel-in01 .42s cubic-bezier(.2,.8,.3,1) both;
+}
+.map-close01 {
+  position: absolute;
+  right: 12px;
+  top: 8px;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: none;
+  font-size: 26px;
+  cursor: pointer;
+  color: var(--hku-brick);
+}
+.map-sheet01 > small {
+  font: 700 11px var(--font-mono);
+  letter-spacing: .18em;
+  color: var(--hku-brick);
+}
+.map-sheet01 h2 {
+  margin: 8px 0 2px;
+  font: 700 clamp(26px, 3.4vw, 42px) var(--font-display);
+  color: var(--hku-deep-green);
+}
+.map-sub01 {
+  margin: 0 0 22px;
+  font: 700 11px var(--font-mono);
+  letter-spacing: .14em;
+  color: #8a6a43;
+}
+.map-grid01 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.map-card01 {
+  display: grid;
+  gap: 6px;
+  padding: 16px 12px;
+  border: 1px solid #d3bd94;
+  border-radius: 10px;
+  background: #fff8e9;
+  text-align: left;
+  cursor: pointer;
+  transition: translate .2s, box-shadow .2s;
+}
+.map-card01:hover { translate: 0 -3px; box-shadow: 0 8px 20px #7b644333; }
+.map-card01 small { font: 700 10px var(--font-mono); letter-spacing: .1em; color: var(--hku-gold); }
+.map-card01 strong { font: 700 17px var(--font-display); color: var(--hku-deep-green); }
+.map-card01 em { font: 400 12px var(--font-story); color: #6b5a43; }
+.map-card01.is-completed01 { border-color: var(--hku-green); }
+.map-card01.is-completed01 small { color: var(--hku-green); }
+.map-card01.is-locked01 { opacity: .55; cursor: default; filter: grayscale(.6); }
+.map-card01.is-locked01:hover { translate: none; box-shadow: none; }
+.map-foot01 { margin: 0 0 8px; font: 700 11px var(--font-mono); letter-spacing: .1em; color: var(--hku-brick); }
+.map-note01 { margin: 0; font: 400 11px var(--font-story); color: #8a6a43; }
+
+/* ---------- 事件日志（验收/联调用，交付时可删） ---------- */
+#dev-log {
+  position: fixed;
+  left: 50%;
+  top: 1.2vh;
+  transform: translateX(-50%);
+  z-index: 60;
+  width: min(330px, 88vw);
+  font-family: var(--font-mono);
+}
+#log-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid #c2a578;
+  border-radius: 999px;
+  background: #fff8e9;
+  color: var(--hku-deep-green);
+  font: 700 11px var(--font-mono);
+  cursor: pointer;
+  box-shadow: 0 4px 14px #3e2c1a2b;
+}
+#log-count {
+  display: grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--hku-brick);
+  color: #fff8de;
+  font-size: 10px;
+}
+#event-log {
+  display: none;
+  max-height: 240px;
+  overflow: auto;
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  list-style: none;
+  border: 1px solid #c2a578;
+  border-radius: 10px;
+  background: #192c38f2;
+  box-shadow: 0 12px 32px #06172166;
+}
+#dev-log.is-open01 #event-log { display: block; }
+#event-log li {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 8px;
+  padding: 5px 0;
+  border-bottom: 1px solid #f0e2c522;
+  font-size: 10px;
+  line-height: 1.5;
+  color: #e5d8bb;
+}
+#event-log b { color: var(--hku-yellow); font-weight: 700; }
+#event-log span { word-break: break-word; }
+
+@media (max-width: 870px) {
+  .module-head01 { padding-right: 0; }
+  .module-back01 { position: static; margin-top: 10px; }
+  #dev-log { top: 1vh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .module-panel01, .map-sheet01 { animation: none; }
+}
