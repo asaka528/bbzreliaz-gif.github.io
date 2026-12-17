@@ -1,0 +1,61 @@
+[
+  [
+    "Understanding customer needs and creating value.",
+    {
+      "academic": 15,
+      "suspicion": -5
+    }
+  ],
+  [
+    "Making people buy things they don't need.",
+    {
+      "delulu": 5,
+      "suspicion": 10
+    }
+  ],
+  [
+    "Posting on Instagram and hoping for the best.",
+    {
+      "social": 5,
+      "delulu": 10,
+      "suspicion": 15
+    }
+  ],
+  [
+    "Because products can provide emotional and symbolic value.",
+    {
+      "academic": 15
+    }
+  ],
+  [
+    "Because shopping makes me happy.",
+    {
+      "social": 10
+    }
+  ],
+  [
+    "Because everything is an investment if you believe in yourself.",
+    {
+      "delulu": 15,
+      "suspicion": 10
+    }
+  ],
+  [
+    "An AI-powered app that helps students manage deadlines.",
+    {
+      "academic": 10
+    }
+  ],
+  [
+    "A premium sleeping service for students with early morning lectures.",
+    {
+      "delulu": 15
+    }
+  ],
+  [
+    "A platform that helps students locate missing group members.",
+    {
+      "social": 15
+    }
+  ]
+]

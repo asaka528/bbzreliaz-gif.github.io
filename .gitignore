@@ -1,0 +1,8 @@
+node_modules/
+*.gguf
+*.gguf.part
+.env
+.env.*
+screenshots/
+__pycache__/
+.DS_Store
