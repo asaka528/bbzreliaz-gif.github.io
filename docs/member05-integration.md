@@ -2,14 +2,6 @@
 
 商学院对应游戏第 3 章。本分支提供问答模块、纸艺素材、共享评分服务和独立验收页。正式入口由 07 维护。游戏故事及课堂对白均属虚构，毕业展示仅作娱乐，不代表港大或任何教师的认可，也不颁发官方证书。
 
-## 草稿范围
-
-当前公开分支可直接运行评分测试和后端。以下完整试玩步骤需要先补齐 02、03 的共享依赖与教授的四张表情图。等待角色及肖像使用许可确认，当前草稿请勿合并。
-
-- 共享版本见 [03 的 9a19bb7](https://github.com/bbzreliaz-gif/bbzreliaz-gif.github.io/tree/9a19bb7dbf5e53213e5cc42db1a0e818ab8c28e7/game)。完整测试用到了 game/src/member02/、game/styles/member02.css、member03.css 和 game/assets/images/ 下的人物、服饰、道具、校园绿植及 prologue-atlas.png。
-- 05 待补文件位于 game/assets/images/，文件名为 bs-li-neutral.webp、bs-li-confused.webp、bs-li-pleased.webp、bs-li-surprised.webp。
-- 仅核对计分时，在仓库根目录运行 `node --test tests/grading.test.mjs` 即可，无需素材或密钥。
-
 ## 在本机试玩
 
 在仓库根目录使用 Node.js 20 或更高版本，运行 `node server/member05.mjs`。默认模式无需安装依赖或填写密钥。
@@ -23,7 +15,7 @@ Windows 可选运行 `start-qwen.cmd`。macOS 或 Linux 可运行 `node local/se
 
 ## 合并说明
 
-本分支基于小组 main 的 b182e08。完整本地试玩所需的 02、03 共享文件与 03 分支 9a19bb7 中对应路径逐字节一致，保留现有文件名和大小写。若正式分支已包含共享依赖，请保留组内最新版本。合并 CREDITS.md 时追加 05 的署名，保留各组原有记录。根目录 package.json 仅声明 ES 模块，已有配置时保留原配置并确保题库可被 Node 导入。
+本分支基于小组 main 的 b182e08。前两次提交为 05 交付内容。第三次提交补齐独立试玩所需的 02、03 共享文件，与 03 分支 9a19bb7 中对应路径逐字节一致，保留现有文件名和大小写。若正式分支已包含共享依赖，请保留组内最新版本。合并 CREDITS.md 时追加 05 的署名，保留各组原有记录。根目录 package.json 仅声明 ES 模块，已有配置时保留原配置并确保题库可被 Node 导入。
 
 ## 01 与 07 接入
 
